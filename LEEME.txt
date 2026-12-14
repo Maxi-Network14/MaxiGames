@@ -1,0 +1,16 @@
+MAXIGAMES
+
+Contenido:
+- index.html: página principal del portal.
+- juegos/maxi-escapando.html: primer juego.
+
+Para probarlo:
+1. Abre index.html en un navegador.
+2. Pulsa "Jugar ahora".
+
+Para publicarlo con GitHub Pages:
+1. Crea un repositorio público llamado MaxiGames.
+2. Sube index.html y la carpeta juegos completa.
+3. En Settings > Pages, selecciona Deploy from a branch.
+4. Elige la rama main y la carpeta / (root), y guarda.
+5. GitHub te mostrará la dirección pública de tu sitio.
