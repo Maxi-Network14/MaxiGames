@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaxiGames</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff7e6;
+      font-family: system-ui, Arial, sans-serif;
+      background: radial-gradient(circle at top, #39204d, #15101e 65%);
+    }
+    header {
+      padding: 24px 18px; text-align: center;
+      border-bottom: 1px solid #ffffff22;
+    }
+    .logo { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 900; }
+    .logo span { color: #f2b705; }
+    header p { margin: 6px 0 0; color: #d8cde4; }
+    main { width: min(1000px, 92%); margin: 32px auto; }
+    h2 { margin-bottom: 16px; }
+    .card {
+      display: grid; grid-template-columns: 180px 1fr; gap: 20px;
+      align-items: center; padding: 18px; border-radius: 18px;
+      background: #ffffff12; border: 1px solid #ffffff22;
+    }
+    .cover {
+      min-height: 130px; display: grid; place-items: center;
+      border-radius: 13px; font-size: 3rem;
+      background: linear-gradient(145deg, #e8505b, #f2b705);
+    }
+    button {
+      border: 0; border-radius: 12px; padding: 12px 18px;
+      background: #f2b705; color: #241830; font-weight: 800;
+      font-size: 1rem; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    #player { display: none; margin-top: 28px; }
+    .playerbar {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    iframe {
+      display: block; width: 100%; height: min(78vh, 800px);
+      min-height: 500px; border: 0; border-radius: 14px;
+      background: #120b19;
+    }
+    footer { padding: 28px 12px; text-align: center; color: #b8aabd; }
+    @media (max-width: 600px) {
+      .card { grid-template-columns: 1fr; }
+      .cover { min-height: 100px; }
+      iframe { min-height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">MAXI<span>GAMES</span></h1>
+    <p>Juegos muy chidos de Maxi.</p>
+  </header>
+
+  <main>
+    <section id="catalog">
+      <h2>🎮 Biblioteca de juegos</h2>
+      <article class="card">
+        <div class="cover" aria-hidden="true">🏃‍♂️</div>
+        <div>
+          <h3>Maxi Escapando del trabajo</h3>
+          <p>¡Ayuda a Maxi a esquivar obstáculos y escapar de una solicitud de empleo!</p>
+          <button type="button" onclick="playGame()">Jugar ahora</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="player">
+      <div class="playerbar">
+        <h2>Maxi Escapando del trabajo</h2>
+        <div>
+          <button type="button" onclick="goBack()">← Volver</button>
+          <button type="button" onclick="goFullscreen()">⛶ Pantalla completa</button>
+        </div>
+      </div>
+      <iframe id="gameFrame" title="Maxi Escapando del trabajo" allow="fullscreen"></iframe>
+    </section>
+  </main>
+
+
+  <script>
+    function playGame() {
+      document.getElementById('catalog').style.display = 'none';
+      document.getElementById('player').style.display = 'block';
+      document.getElementById('gameFrame').src = 'juegos/maxi-escapando.html';
+      window.scrollTo(0, 0);
+    }
+    function goBack() {
+      document.getElementById('gameFrame').src = 'about:blank';
+      document.getElementById('player').style.display = 'none';
+      document.getElementById('catalog').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+    function goFullscreen() {
+      const frame = document.getElementById('gameFrame');
+      if (frame.requestFullscreen) frame.requestFullscreen();
+    }
+  </script>
+</body>
+</html>
